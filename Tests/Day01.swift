@@ -29,7 +29,7 @@ struct Day01Tests {
       76
       """,
       result1: 186276,
-      result2: -1
+      result2: 193050
     )
   ]
 
@@ -45,7 +45,7 @@ struct Day01Tests {
     for testDataEl in testData {
       if testDataEl.result2 == -1 { continue }
       let challenge = Day01(data: testDataEl.input)
-      #expect(try challenge.part2() == testDataEl.result2)
+      #expect(challenge.part2() == testDataEl.result2)
     }
   }
 }

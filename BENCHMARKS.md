@@ -5,7 +5,7 @@ Best of 5 release runs per part, recorded by `scripts/benchmark <day>`, on an Ap
 
 | Day | Part 1 (ms) | Part 2 (ms) |
 | --: | ----------: | ----------: |
-| [1](https://adventofcode.com/2026/day/1) |  |  |
+| [1](https://adventofcode.com/2026/day/1) | 0.303 | 0.255 |
 | [2](https://adventofcode.com/2026/day/2) |  |  |
 | [3](https://adventofcode.com/2026/day/3) |  |  |
 | [4](https://adventofcode.com/2026/day/4) |  |  |
