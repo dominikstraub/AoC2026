@@ -32,6 +32,34 @@ struct Day02Tests {
       result1: 35,
       result2: -1
     ),
+    (
+      input: """
+      rybryb
+      """,
+      result1: -1,
+      result2: 32
+    ),
+    (
+      input: """
+      vrvbvg
+      """,
+      result1: -1,
+      result2: 33
+    ),
+    (
+      input: """
+      groovyyoyo
+      """,
+      result1: -1,
+      result2: 55
+    ),
+    (
+      input: """
+      roygbvroygbvroygbv
+      """,
+      result1: -1,
+      result2: 103
+    ),
   ]
 
   @Test func testPart1() async throws {
