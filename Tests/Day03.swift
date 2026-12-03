@@ -3,7 +3,7 @@ import Testing
 @testable import AdventOfCode
 
 struct Day03Tests {
-  let testData = [
+  static let testData: [TestCase] = [
     (
       input: """
       #...#
@@ -213,19 +213,13 @@ struct Day03Tests {
     ),
   ]
 
-  @Test func testPart1() async {
-    for testDataEl in testData {
-      if testDataEl.result1 == -1 { continue }
-      let challenge = Day03(data: testDataEl.input)
-      #expect(challenge.part1() == testDataEl.result1)
-    }
+  @Test(arguments: testData.part1)
+  func testPart1(_ testCase: TestCase) {
+    #expect(Day03(data: testCase.input).part1() == testCase.result1)
   }
 
-  @Test func testPart2() async {
-    for testDataEl in testData {
-      if testDataEl.result2 == -1 { continue }
-      let challenge = Day03(data: testDataEl.input)
-      #expect(challenge.part2() == testDataEl.result2)
-    }
+  @Test(arguments: testData.part2)
+  func testPart2(_ testCase: TestCase) {
+    #expect(Day03(data: testCase.input).part2() == testCase.result2)
   }
 }
