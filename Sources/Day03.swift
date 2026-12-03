@@ -35,7 +35,28 @@ struct Day03: AdventDay {
     return count
   }
 
+  func topLeftCornerRotatingCount(position: Point) -> Int {
+    if position.x == maxX || position.y == maxY { return 0 }
+    var count = 0
+    for xIndex in (position.x + 1)...maxX {
+      for yIndex in (position.y)...maxY
+      where field.contains(Point(xIndex, yIndex)) {
+        let third = Point(xIndex - (yIndex - position.y), yIndex + (xIndex - position.x))
+        if field.contains(third)
+          && field.contains(Point(third.x - (xIndex - position.x), third.y - (yIndex - position.y)))
+        {
+          count += 1
+        }
+      }
+    }
+    return count
+  }
+
   func part1() -> Int {
     field.reduce(0) { $0 + topLeftCornerCount(position: $1) }
+  }
+
+  func part2() -> Int {
+    field.reduce(0) { $0 + topLeftCornerRotatingCount(position: $1) }
   }
 }

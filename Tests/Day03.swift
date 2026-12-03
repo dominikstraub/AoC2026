@@ -115,6 +115,102 @@ struct Day03Tests {
       result1: 30,
       result2: -1
     ),
+    (
+      input: """
+      #...#
+      .....
+      .....
+      .....
+      #...#
+      """,
+      result1: -1,
+      result2: 1
+    ),
+    (
+      input: """
+      .#...
+      ....#
+      .....
+      #....
+      ...#.
+      """,
+      result1: -1,
+      result2: 1
+    ),
+    (
+      input: """
+      ..#..
+      .....
+      #...#
+      .....
+      ..#..
+      """,
+      result1: -1,
+      result2: 1
+    ),
+    (
+      input: """
+      ....#..
+      .......
+      #......
+      .......
+      ......#
+      .......
+      ..#....
+      """,
+      result1: -1,
+      result2: 1
+    ),
+    (
+      input: """
+      #..#..#
+      .......
+      .......
+      #..#..#
+      .......
+      .......
+      #..#..#
+      """,
+      result1: -1,
+      result2: 6
+    ),
+    (
+      input: """
+      ..#....
+      ....#..
+      .#....#
+      ...#...
+      #....#.
+      ..#....
+      ....#..
+      """,
+      result1: -1,
+      result2: 6
+    ),
+    (
+      input: """
+      #.###
+      .##.#
+      ##.##
+      .#.#.
+      .##.#
+      """,
+      result1: -1,
+      result2: 5
+    ),
+    (
+      input: """
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+      #######
+      """,
+      result1: -1,
+      result2: 196
+    ),
   ]
 
   @Test func testPart1() async {
@@ -125,11 +221,11 @@ struct Day03Tests {
     }
   }
 
-  @Test func testPart2() async throws {
+  @Test func testPart2() async {
     for testDataEl in testData {
       if testDataEl.result2 == -1 { continue }
       let challenge = Day03(data: testDataEl.input)
-      #expect(try challenge.part2() == testDataEl.result2)
+      #expect(challenge.part2() == testDataEl.result2)
     }
   }
 }
