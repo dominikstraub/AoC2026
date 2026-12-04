@@ -9,6 +9,10 @@ struct Day04: AdventDay {
     }
   }
 
+  func getValues2() -> String {
+    data.replacing("\n", with: "")
+  }
+
   func actualInstructions(instruction: String) -> Set<String> {
     let colors = "roygbv"
     var variations: Set<String> = []
@@ -63,5 +67,17 @@ struct Day04: AdventDay {
       }
     }
     return count
+  }
+
+  func part2() throws -> Int {
+    let code = getValues2()
+    var currentInstructions = ""
+    for nextIndex in 0..<code.count {
+      currentInstructions += String(code[nextIndex])
+      if try instructions(currentInstructions, matchesCode: code) {
+        return currentInstructions.count
+      }
+    }
+    return -1
   }
 }
