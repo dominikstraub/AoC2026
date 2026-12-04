@@ -88,12 +88,12 @@ struct Day04Tests {
   ]
 
   @Test(arguments: testData.part1)
-  func testPart1(_ testCase: TestCase) throws {
-    #expect(try Day04(data: testCase.input).part1() == testCase.result1)
+  func testPart1(_ testCase: TestCase) {
+    #expect(Day04(data: testCase.input).part1() == testCase.result1)
   }
 
   @Test(arguments: testData.part2)
-  func testPart2(_ testCase: TestCase) throws {
-    #expect(try Day04(data: testCase.input).part2() == testCase.result2)
+  func testPart2(_ testCase: TestCase) {
+    #expect(Day04(data: testCase.input).part2() == testCase.result2)
   }
 }
