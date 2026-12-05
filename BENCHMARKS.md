@@ -9,7 +9,7 @@ Best of 5 release runs per part, recorded by `scripts/benchmark <day>`, on an Ap
 | [2](https://adventofcode.com/2026/day/2) | 0.098 | 0.800 |
 | [3](https://adventofcode.com/2026/day/3) | 17.920 | 228.519 |
 | [4](https://adventofcode.com/2026/day/4) | 2.140 | 20.455 |
-| [5](https://adventofcode.com/2026/day/5) |  |  |
+| [5](https://adventofcode.com/2026/day/5) | 138.994 | 4545.318 |
 | [6](https://adventofcode.com/2026/day/6) |  |  |
 | [7](https://adventofcode.com/2026/day/7) |  |  |
 | [8](https://adventofcode.com/2026/day/8) |  |  |

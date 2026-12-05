@@ -9,7 +9,7 @@ struct Day05Tests {
       [9] [*9] [/2] [1->9] [oct] [bksp]
       """,
       result1: 4268,
-      result2: -1
+      result2: 35_332_647
     )
   ]
 
@@ -20,6 +20,6 @@ struct Day05Tests {
 
   @Test(arguments: testData.part2)
   func testPart2(_ testCase: TestCase) throws {
-    #expect(try Day05(data: testCase.input).part2() == testCase.result2)
+    #expect(Day05(data: testCase.input).part2() == testCase.result2)
   }
 }

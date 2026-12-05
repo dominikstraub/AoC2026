@@ -8,8 +8,8 @@ struct Day05: AdventDay {
       data.split(whereSeparator: \.isWhitespace).map(String.init))
   }
 
-  func calcNumber(combo: [String]) -> Int {
-    var number = 0
+  func calcNumber(combo: [String], _ number: Int = 0) -> Int {
+    var number = number
     for button in combo {
       switch button {
       case /\[\d\]/:
@@ -17,7 +17,7 @@ struct Day05: AdventDay {
         if let match = button.firstMatch(of: /\[(\d)\]/), let value = Int(match.1) {
           if number == 0 {
             number = value
-          } else if let newNumber = Int("\(number)\(value)") {
+          } else if let newNumber = Int("\(number)\(value)"), newNumber < 10000 {
             number = newNumber
           }
         }
@@ -25,7 +25,10 @@ struct Day05: AdventDay {
         // print("*A: \(button)")
         if let match = button.firstMatch(of: /\[\*(\d)\]/), let value = Int(match.1) {
           if number != 0 {
-            number *= value
+            let newNumber = number * value
+            if newNumber < 10000 {
+              number = newNumber
+            }
           }
         }
       case /\[\/\d\]/:
@@ -44,7 +47,10 @@ struct Day05: AdventDay {
         }
       case "[oct]":
         // print("oct: \(button)")
-        number = Int(String(number, radix: 8))!
+        let newNumber = Int(String(number, radix: 8))!
+        if newNumber < 10000 {
+          number = newNumber
+        }
       case "[bksp]":
         // print("bksp: \(button)")
         if number < 10 {
@@ -75,4 +81,28 @@ struct Day05: AdventDay {
     }
     return results.reduce(0, +)
   }
+
+  func part2() -> Int {
+    let buttons = getValues()
+    var numbers = [Bool](repeating: false, count: 10_000)
+    numbers[0] = true
+    var tmp = [0]
+    var sum = 0
+    while !tmp.isEmpty {
+      var next: [Int] = []
+      for number in tmp {
+        for button in buttons {
+          let result = calcNumber(combo: [button], number)
+          if !numbers[result] {
+            numbers[result] = true
+            sum += result
+            next.append(result)
+          }
+        }
+      }
+      tmp = next
+    }
+    return sum
+  }
+
 }
