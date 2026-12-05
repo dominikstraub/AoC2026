@@ -561,3 +561,7 @@ func printMap<T>(_ map: [Point: T], emptyValue: T) {
 func printSet(_ points: Set<Point>, value: String, emptyValue: String = " ") {
   printMap(Dictionary(uniqueKeysWithValues: points.map { ($0, value) }), emptyValue: emptyValue)
 }
+
+func ~= (regex: some RegexComponent, input: String) -> Bool {
+  input.wholeMatch(of: regex) != nil
+}
