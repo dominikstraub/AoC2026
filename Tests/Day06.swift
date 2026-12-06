@@ -15,7 +15,7 @@ struct Day06Tests {
       8-3
       """,
       result1: 6,
-      result2: -1
+      result2: 1222
     )
   ]
 
