@@ -443,6 +443,12 @@ extension Point {
   }
 }
 
+extension Point {
+  var asInt: Int {
+    return Int("\(x)\(y)")!
+  }
+}
+
 public struct Point3D {
   public var x: Int
   public var y: Int
