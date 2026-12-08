@@ -14,7 +14,7 @@ struct Day07: AdventDay {
       case .at(let position):
         return position
       case .from(let offset, let origin):
-        print(origin)
+        // print(origin)
         if used.contains(origin) {
           return nil
         }
@@ -25,8 +25,8 @@ struct Day07: AdventDay {
         else { return nil }
         return resolvedOrigin + offset
       case .between(let start, let end):
-        print(start)
-        print(end)
+        // print(start)
+        // print(end)
         if used.contains(start) {
           return nil
         }
@@ -45,8 +45,8 @@ struct Day07: AdventDay {
         else { return nil }
         return (resolvedStart + resolvedEnd) / 2
       case .left(let middle, let end):
-        print(middle)
-        print(end)
+        // print(middle)
+        // print(end)
         if used.contains(middle) {
           return nil
         }
@@ -65,8 +65,8 @@ struct Day07: AdventDay {
         else { return nil }
         return resolvedMiddle - (resolvedEnd - resolvedMiddle)
       case .right(let start, let middle):
-        print(start)
-        print(middle)
+        // print(start)
+        // print(middle)
         if used.contains(start) {
           return nil
         }
@@ -176,13 +176,13 @@ struct Day07: AdventDay {
 
   func part2() throws -> Int {
     let instructions = try getValues()
-    print(instructions)
+    // print(instructions)
     guard
       let resolvedX = instructions["X"]?.lazy.compactMap({
         $0.resolve(instructions: instructions, used: ["X"])
       }).first
     else { throw DefaultError.message("no solution found") }
-    print(resolvedX)
+    // print(resolvedX)
     return resolvedX.asInt
   }
 }
