@@ -11,7 +11,7 @@ struct Day08Tests {
       Password length: 8
       """,
       result1: "dceacbed",
-      result2: nil
+      result2: "edebcaac"
     )
   ]
 

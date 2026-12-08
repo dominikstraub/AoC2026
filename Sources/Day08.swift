@@ -30,4 +30,21 @@ struct Day08: AdventDay {
 
     return String(password[(start - 1)..<((start - 1) + length)])
   }
+
+  func part2() throws -> String {
+    let values = try getValues()
+    // print(values)
+    var password = values.seed
+    let start = values.start + 100000000000000
+    let length = values.length
+    var step = 0
+    while password.count < start + length {
+      password = nextStep(password: password, step: step)
+      // print(password)
+      step += 1
+    }
+    // print(password)
+
+    return String(password[(start - 1)..<((start - 1) + length)])
+  }
 }
