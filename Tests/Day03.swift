@@ -3,7 +3,7 @@ import Testing
 @testable import AdventOfCode
 
 struct Day03Tests {
-  static let testData: [TestCase] = [
+  static let testData: [TestCase<Day03>] = [
     (
       input: """
       #...#
@@ -13,7 +13,7 @@ struct Day03Tests {
       #...#
       """,
       result1: 1,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -24,7 +24,7 @@ struct Day03Tests {
       .....
       """,
       result1: 1,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -35,7 +35,7 @@ struct Day03Tests {
       .....
       """,
       result1: 1,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -46,7 +46,7 @@ struct Day03Tests {
       .##.#
       """,
       result1: 1,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -56,7 +56,7 @@ struct Day03Tests {
       #..#
       """,
       result1: 2,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -67,7 +67,7 @@ struct Day03Tests {
       #.#.#
       """,
       result1: 2,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -80,7 +80,7 @@ struct Day03Tests {
       ..#...#
       """,
       result1: 2,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -91,7 +91,7 @@ struct Day03Tests {
       ..##.
       """,
       result1: 2,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -102,7 +102,7 @@ struct Day03Tests {
       #.#.#
       """,
       result1: 5,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -113,7 +113,7 @@ struct Day03Tests {
       #####
       """,
       result1: 30,
-      result2: -1
+      result2: nil
     ),
     (
       input: """
@@ -123,7 +123,7 @@ struct Day03Tests {
       .....
       #...#
       """,
-      result1: -1,
+      result1: nil,
       result2: 1
     ),
     (
@@ -134,7 +134,7 @@ struct Day03Tests {
       #....
       ...#.
       """,
-      result1: -1,
+      result1: nil,
       result2: 1
     ),
     (
@@ -145,7 +145,7 @@ struct Day03Tests {
       .....
       ..#..
       """,
-      result1: -1,
+      result1: nil,
       result2: 1
     ),
     (
@@ -158,7 +158,7 @@ struct Day03Tests {
       .......
       ..#....
       """,
-      result1: -1,
+      result1: nil,
       result2: 1
     ),
     (
@@ -171,7 +171,7 @@ struct Day03Tests {
       .......
       #..#..#
       """,
-      result1: -1,
+      result1: nil,
       result2: 6
     ),
     (
@@ -184,7 +184,7 @@ struct Day03Tests {
       ..#....
       ....#..
       """,
-      result1: -1,
+      result1: nil,
       result2: 6
     ),
     (
@@ -195,7 +195,7 @@ struct Day03Tests {
       .#.#.
       .##.#
       """,
-      result1: -1,
+      result1: nil,
       result2: 5
     ),
     (
@@ -208,18 +208,18 @@ struct Day03Tests {
       #######
       #######
       """,
-      result1: -1,
+      result1: nil,
       result2: 196
     ),
   ]
 
-  @Test(arguments: testData.part1)
-  func testPart1(_ testCase: TestCase) {
+  @Test(arguments: testData.part1())
+  func testPart1(_ testCase: TestCase<Day03>) {
     #expect(Day03(data: testCase.input).part1() == testCase.result1)
   }
 
-  @Test(arguments: testData.part2)
-  func testPart2(_ testCase: TestCase) {
+  @Test(arguments: testData.part2())
+  func testPart2(_ testCase: TestCase<Day03>) {
     #expect(Day03(data: testCase.input).part2() == testCase.result2)
   }
 }

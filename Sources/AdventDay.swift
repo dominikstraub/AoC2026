@@ -3,16 +3,18 @@
 import Foundation
 
 protocol AdventDay: Sendable {
-  associatedtype Answer = String
+  associatedtype Answer1
+  /// Defaults to `Answer1` so a day without `part2()` still conforms.
+  associatedtype Answer2 = Answer1
 
   /// Derived from the type name's number suffix (`Day01` → 1) unless implemented.
   static var day: Int { get }
 
   init(data: String)
 
-  func part1() async throws -> Answer
+  func part1() async throws -> Answer1
 
-  func part2() async throws -> Answer
+  func part2() async throws -> Answer2
 }
 
 struct PartUnimplemented: Error {
@@ -41,7 +43,7 @@ extension AdventDay {
   }
 
   // Lets a day compile and run before part 2 is written.
-  func part2() throws -> Answer {
+  func part2() throws -> Answer2 {
     throw PartUnimplemented(day: day, part: 2)
   }
 
