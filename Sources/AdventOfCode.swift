@@ -41,10 +41,18 @@ struct AdventOfCode: AsyncParsableCommand {
     case unimplemented
     case failed
 
+    /// Parsed by scripts/benchmark, which keeps a failed part's old time but clears an
+    /// unimplemented one.
     var timing: String {
-      guard case .solved(let duration) = self else { return "n/a" }
-      // String(format:) without a locale always uses "." — scripts/benchmark parses this.
-      return String(format: "%.3f ms", duration / .milliseconds(1))
+      switch self {
+      case .solved(let duration):
+        // String(format:) without a locale always uses ".".
+        String(format: "%.3f ms", duration / .milliseconds(1))
+      case .unimplemented:
+        "n/a"
+      case .failed:
+        "failed"
+      }
     }
   }
 

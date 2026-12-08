@@ -21,9 +21,20 @@ die() {
   exit 1
 }
 
-# Smallest of the "1.234 ms" / "n/a" lines, as the bare number the CLI printed (empty if all n/a).
+# A part's result over its "1.234 ms" / "n/a" / "failed" lines: "failed" if any run failed, else
+# the smallest time as the bare number the CLI printed (empty if all n/a).
 best() {
-  awk 'NF && $1 != "n/a" && (best == "" || $1 + 0 < best + 0) { best = $1 } END { print best }'
+  awk '$1 == "failed" { failed = 1 }
+    $2 == "ms" && (best == "" || $1 + 0 < best + 0) { best = $1 }
+    END { print failed ? "failed" : best }'
+}
+
+describe() {
+  case $1 in
+    failed) echo "failed, old time kept" ;;
+    "") echo "n/a" ;;
+    *) echo "$1 ms" ;;
+  esac
 }
 
 if (($# > 1)); then
@@ -56,39 +67,61 @@ case "${1:-}" in
 esac
 if [[ -z $days ]]; then die "No day registered besides Day00 yet."; fi
 
-# Check every row before the slow part, so --all doesn't stop halfway.
+# Check every row before the slow part, so --all doesn't stop halfway. The rewrite below replaces
+# the time cells one by one, so a row needs exactly two after the link.
 for nn in $days; do
-  if ! grep -q "^| \[$((10#$nn))\](" "$FILE"; then die "$FILE has no row for day $((10#$nn))."; fi
+  day=$((10#$nn))
+  if ! grep -qE "^\| \[$day\]\([^)|]*\) \|[^|]*\|[^|]*\|$" "$FILE"; then
+    die "$FILE has no row for day $day shaped '| [$day](…) | … | … |'."
+  fi
 done
 
 swift build -c release --product AdventOfCode
 bin="$(swift build -c release --show-bin-path)/AdventOfCode"
 
-timing='^Part 1 took ([0-9]+\.[0-9]+ ms|n/a), part 2 took ([0-9]+\.[0-9]+ ms|n/a)\.$'
+result='([0-9]+\.[0-9]+ ms|n/a|failed)'
+timing="^Part 1 took $result, part 2 took $result"'\.$'
 failed=""
 for nn in $days; do
   day=$((10#$nn))
-  times1="" times2=""
+  times1="" times2="" day_failed=""
   for ((run = 1; run <= RUNS; run++)); do
-    if ! output=$("$bin" "$day" --benchmark 2>&1); then
+    status=0
+    output=$("$bin" "$day" --benchmark 2>&1) || status=$?
+    line=$(grep -E "$timing" <<<"$output" | tail -n 1) || true
+    if ! [[ $line =~ $timing ]]; then
+      if ((status == 0)); then die "No timing line in day $day's output:"$'\n'"$output"; fi
+      # Crashed before printing any time.
       printf '%s\n' "$output" >&2
       echo "Day $day failed, so $FILE keeps its old row." >&2
       failed+=" $day"
       continue 2
     fi
-    line=$(grep -E "$timing" <<<"$output" | tail -n 1) || true
-    if ! [[ $line =~ $timing ]]; then die "No timing line in day $day's output:"$'\n'"$output"; fi
     times1+="${BASH_REMATCH[1]}"$'\n'
     times2+="${BASH_REMATCH[2]}"$'\n'
+    # A part threw: the CLI exits non-zero but still times the other part.
+    if ((status != 0)) && [[ -z $day_failed ]]; then
+      printf '%s\n' "$output" >&2
+      day_failed=1
+    fi
   done
+  if [[ -n $day_failed ]]; then failed+=" $day"; fi
   part1=$(best <<<"$times1")
   part2=$(best <<<"$times2")
+  if [[ $part1 == failed && $part2 == failed ]]; then
+    echo "Day $day failed, so $FILE keeps its old row." >&2
+    continue
+  fi
 
   # Rewritten in place rather than via mktemp + mv, which would leave the file at mode 0600.
   content=$(awk -v prefix="| [$day](" -v part1="$part1" -v part2="$part2" '
-    index($0, prefix) == 1 { $0 = substr($0, 1, index($0, ") |")) " | " part1 " | " part2 " |" }
+    BEGIN { FS = OFS = "|" }
+    index($0, prefix) == 1 {
+      if (part1 != "failed") $3 = " " part1 " "
+      if (part2 != "failed") $4 = " " part2 " "
+    }
     { print }' "$FILE")
   printf '%s\n' "$content" >"$FILE"
-  echo "Updated $FILE, day $day: part 1 ${part1:-n/a}${part1:+ ms}, part 2 ${part2:-n/a}${part2:+ ms}"
+  echo "Updated $FILE, day $day: part 1 $(describe "$part1"), part 2 $(describe "$part2")"
 done
 if [[ -n $failed ]]; then die "Failed days:$failed"; fi

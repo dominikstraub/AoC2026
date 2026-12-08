@@ -65,6 +65,7 @@ struct HelpersTests {
     let failed = await command.run(
       part: { () throws -> Int in throw DefaultError.message("bad") }, named: "Part 1")
     #expect(failed == .failed)
+    #expect(failed.timing == "failed")
   }
 
   @Test func timingInMilliseconds() {
