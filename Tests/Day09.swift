@@ -12,6 +12,15 @@ import Testing
 // L connects to the tile above it and the tile to the right.
 // J connects to the tile above it and the tile to the left.
 
+// | takes 2 microseconds to print.
+// - takes 3 microseconds to print.
+// F takes 5 microseconds to print.
+// 7 takes 7 microseconds to print.
+// L takes 11 microseconds to print.
+// J takes 13 microseconds to print.
+
+// 1000x + 1y
+
 struct Day09Tests {
   static let testData: [TestCase<Day09>] = [
     (
