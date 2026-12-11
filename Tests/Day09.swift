@@ -33,7 +33,7 @@ struct Day09Tests {
       ...#..
       """,
       result1: 290521,
-      result2: nil
+      result2: 662985
     ),
     (
       input: """
@@ -58,7 +58,7 @@ struct Day09Tests {
       ..........
       """,
       result1: 1_853_455,
-      result2: nil
+      result2: 2_663_193
     ),
   ]
 
